@@ -398,7 +398,7 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/prism-ml/Bonsai-1.7B-mlx-1bit",
             framework: .mlx,
             memoryRequirement: 269_060_904
-            // Wrote no reasoning when tested, and has no thinking switch.
+            // Its chat template has no thinking switch.
         )
         await registerLLM(
             id: "mlx-bonsai-4b-1bit",
@@ -406,7 +406,7 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/prism-ml/Bonsai-4B-mlx-1bit",
             framework: .mlx,
             memoryRequirement: 628_865_840
-            // Wrote no reasoning when tested, and has no thinking switch.
+            // Its chat template has no thinking switch.
         )
         await registerLLM(
             id: "mlx-bonsai-8b-1bit",
@@ -414,7 +414,7 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit",
             framework: .mlx,
             memoryRequirement: 1_280_131_424
-            // Always thinks and has no switch for it, so it does not claim one.
+            // Its chat template has no thinking switch.
         )
         // PrismML Bonsai-27B 1-bit MLX (~5.1 GB). Experimental — needs
         // mlx-swift-lm support for qwen3_5 / 1-bit Bonsai.

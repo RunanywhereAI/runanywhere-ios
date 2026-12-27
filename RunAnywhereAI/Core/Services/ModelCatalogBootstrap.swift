@@ -539,9 +539,8 @@ enum ModelCatalogBootstrap {
             framework: .mlx,
             modality: .multimodal,
             // Download: 17.4 GB. Peak on a Mac with one picture: 19.03 GB.
-            memoryRequirement: 19_500_000_000,
-            // Always thinks: the thinking setting has no effect on it.
-            supportsThinking: true
+            memoryRequirement: 19_500_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         #endif
         // Speaker diarization / semantic segmentation catalog rows are registered
@@ -1546,9 +1545,8 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/49c14831707011e64d70b2ebd8462ba08d608434/LFM2.5-8B-A1B-Q4_K_M.gguf",
             framework: .llamaCpp,
             // Download: 5_155_564_768 B.
-            memoryRequirement: 6_000_000_000,
-            // Always thinks: the thinking setting has no effect on it.
-            supportsThinking: true
+            memoryRequirement: 6_000_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         await registerLLM(
             id: "nemotron-3.5-lightning-30b-a3b-q4_0",
@@ -1565,9 +1563,8 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/916bf4e6737f6e99751310a7d4c569f21da516aa/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
             framework: .llamaCpp,
             // Download: 15_686_273_440 B.
-            memoryRequirement: 17_000_000_000,
-            // Always thinks: the thinking setting has no effect on it.
-            supportsThinking: true
+            memoryRequirement: 17_000_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         await registerMultiFile(
             id: "qwen3-vl-8b-instruct-q4_k_m",

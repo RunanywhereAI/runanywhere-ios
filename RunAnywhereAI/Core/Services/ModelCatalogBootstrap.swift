@@ -1357,6 +1357,247 @@ enum ModelCatalogBootstrap {
             memoryRequirement: 6_100_000_000,
             supportsThinking: true
         )
+        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.34.
+        await registerLLM(
+            id: "lfm2.5-350m-q4_k_m",
+            name: "LiquidAI LFM2.5 350M Q4_K_M",
+            url: "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 229_312_224 B.
+            memoryRequirement: 500_000_000
+        )
+        await registerLLM(
+            id: "lfm2.5-1.2b-jp-202606-q4_k_m",
+            name: "LiquidAI LFM2.5 1.2B Japanese Q4_K_M",
+            url: "https://huggingface.co/LiquidAI/LFM2.5-1.2B-JP-202606-GGUF/resolve/448ba3f7d408c2f5c32cec8038612f7c1ed9f054/LFM2.5-1.2B-JP-202606-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 730_894_624 B.
+            memoryRequirement: 1_000_000_000
+        )
+        await registerLLM(
+            id: "lfm3-1.7b-q4_k_m",
+            name: "LiquidAI LFM3 1.7B Q4_K_M",
+            url: "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 1_099_627_808 B.
+            memoryRequirement: 1_400_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "ternary-bonsai-2-2b-q2_0",
+            name: "PrismML Bonsai 2 2B Q2_0",
+            url: "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-Q2_0.gguf",
+            framework: .llamaCpp,
+            // Download: 546_689_504 B.
+            memoryRequirement: 950_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "ternary-bonsai-2-4b-q2_0",
+            name: "PrismML Bonsai 2 4B Q2_0",
+            url: "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/50ebba61be85e5be07e8083db468ace0fc1bac43/Ternary-Bonsai-2-4B-Q2_0.gguf",
+            framework: .llamaCpp,
+            // Download: 1_212_103_520 B.
+            memoryRequirement: 1_700_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "nemotron-3-nano-4b-q4_k_m",
+            name: "NVIDIA Nemotron 3 Nano 4B Q4_K_M",
+            url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/ba223d14e45525f7fae81db77ea8cabeb2fc6c25/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 2_837_072_864 B.
+            memoryRequirement: 3_400_000_000
+        )
+        await registerLLM(
+            id: "nemotron-3.5-bolt-e2b-q4_k_m",
+            name: "NVIDIA Nemotron 3.5 Bolt E2B Q4_K_M",
+            url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/resolve/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 4_094_252_352 B.
+            memoryRequirement: 4_700_000_000
+        )
+        await registerMultiFile(
+            id: "qwen3.5-0.8b-vl-q4_0",
+            name: "Qwen3.5 0.8B with images Q4_0",
+            files: [
+                ("https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/Qwen3.5-0.8B-Q4_0.gguf",
+                 "Qwen3.5-0.8B-Q4_0.gguf"),
+                ("https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/mmproj-Qwen3.5-0.8B-BF16.gguf",
+                 "mmproj-Qwen3.5-0.8B-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 1_250_000_000,
+            downloadSize: 770_382_400
+        )
+        await registerMultiFile(
+            id: "ternary-bonsai-2-2b-vl-q2_0",
+            name: "PrismML Bonsai 2 2B with images Q2_0",
+            files: [
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-Q2_0.gguf",
+                 "Ternary-Bonsai-2-2B-Q2_0.gguf"),
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-mmproj-BF16.gguf",
+                 "Ternary-Bonsai-2-2B-mmproj-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 1_700_000_000,
+            downloadSize: 1_218_062_336
+        )
+        await registerMultiFile(
+            id: "lfm2.5-vl-450m-q4_k_m",
+            name: "LiquidAI LFM2.5-VL 450M Q4_K_M",
+            files: [
+                ("https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/LFM2.5-VL-450M-Q4_K_M.gguf",
+                 "LFM2.5-VL-450M-Q4_K_M.gguf"),
+                ("https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/mmproj-LFM2.5-VL-450m-BF16.gguf",
+                 "mmproj-LFM2.5-VL-450m-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 700_000_000,
+            downloadSize: 419_619_232
+        )
+        await registerMultiFile(
+            id: "lfm2.5-vl-1.6b-q4_k_m",
+            name: "LiquidAI LFM2.5-VL 1.6B Q4_K_M",
+            files: [
+                ("https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/36fc16bc95133424921bcc3da009e83b2f23ffb5/LFM2.5-VL-1.6B-Q4_K_M.gguf",
+                 "LFM2.5-VL-1.6B-Q4_K_M.gguf"),
+                ("https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/36fc16bc95133424921bcc3da009e83b2f23ffb5/mmproj-LFM2.5-VL-1.6b-BF16.gguf",
+                 "mmproj-LFM2.5-VL-1.6b-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 1_900_000_000,
+            downloadSize: 1_586_659_584
+        )
+        await registerMultiFile(
+            id: "lfm3-vl-2b-q4_k_m",
+            name: "LiquidAI LFM3-VL 2B Q4_K_M",
+            files: [
+                ("https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LFM3-VL-2B-Q4_K_M.gguf",
+                 "LFM3-VL-2B-Q4_K_M.gguf"),
+                ("https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/mmproj-LFM3-VL-2B-BF16.gguf",
+                 "mmproj-LFM3-VL-2B-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 1_900_000_000,
+            downloadSize: 1_478_623_840
+        )
+        await registerMultiFile(
+            id: "qwen3-vl-2b-instruct-q4_k_m",
+            name: "Qwen3-VL 2B Instruct Q4_K_M",
+            files: [
+                ("https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+                 "Qwen3VL-2B-Instruct-Q4_K_M.gguf"),
+                ("https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+                 "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 2_400_000_000,
+            downloadSize: 1_552_463_168
+        )
+        await registerMultiFile(
+            id: "qwen3-vl-4b-instruct-q4_k_m",
+            name: "Qwen3-VL 4B Instruct Q4_K_M",
+            files: [
+                ("https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+                 "Qwen3VL-4B-Instruct-Q4_K_M.gguf"),
+                ("https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+                 "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 4_000_000_000,
+            downloadSize: 2_951_255_968
+        )
+        await registerLLM(
+            id: "embeddinggemma-2-q4_k_xl",
+            name: "Google EmbeddingGemma 2 Q4_K_XL",
+            url: "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/031f0d4b35536f69ab3509d4893c923264fcf253/embeddinggemma-2-UD-Q4_K_XL.gguf",
+            framework: .llamaCpp,
+            modality: .embedding,
+            // Download: 175_673_856 B.
+            memoryRequirement: 450_000_000
+        )
+        #if os(macOS)
+        // Too large for a phone.
+        await registerLLM(
+            id: "lfm2.5-8b-a1b-q4_k_m",
+            name: "LiquidAI LFM2.5 8B-A1B Q4_K_M",
+            url: "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B-GGUF/resolve/49c14831707011e64d70b2ebd8462ba08d608434/LFM2.5-8B-A1B-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 5_155_564_768 B.
+            memoryRequirement: 6_000_000_000,
+            // Always thinks: the thinking setting has no effect on it.
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "nemotron-3.5-lightning-30b-a3b-q4_0",
+            name: "NVIDIA Nemotron 3.5 Lightning 30B-A3B Q4_0",
+            url: "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/75d8aba6a80eb9481ae3802f39ed8abb06d6e2e0/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+            framework: .llamaCpp,
+            // Download: 18_898_091_616 B.
+            memoryRequirement: 20_000_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "muse-glimmer-1.5-30b-q4_k",
+            name: "Meta Muse Glimmer 1.5 30B Q4_K",
+            url: "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/resolve/916bf4e6737f6e99751310a7d4c569f21da516aa/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+            framework: .llamaCpp,
+            // Download: 15_686_273_440 B.
+            memoryRequirement: 17_000_000_000,
+            // Always thinks: the thinking setting has no effect on it.
+            supportsThinking: true
+        )
+        await registerMultiFile(
+            id: "qwen3-vl-8b-instruct-q4_k_m",
+            name: "Qwen3-VL 8B Instruct Q4_K_M",
+            files: [
+                ("https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/f982a07559d4a2f6c8744d840bf6fccab30eea96/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+                 "Qwen3VL-8B-Instruct-Q4_K_M.gguf"),
+                ("https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/f982a07559d4a2f6c8744d840bf6fccab30eea96/mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+                 "mmproj-Qwen3VL-8B-Instruct-F16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 8_000_000_000,
+            downloadSize: 6_186_814_624
+        )
+        await registerMultiFile(
+            id: "nemotron-3.5-bolt-e4b-q4_k_m",
+            name: "NVIDIA Nemotron 3.5 Bolt E4B with images Q4_K_M",
+            files: [
+                ("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+                 "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"),
+                ("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-mmproj-BF16.gguf",
+                 "Nemotron-3.5-Bolt-E4B-mmproj-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 9_000_000_000,
+            downloadSize: 7_171_998_464
+        )
+        await registerMultiFile(
+            id: "inkling-2-mini-ud-q4_k_m",
+            name: "Thinking Machines Inkling 2 Mini 26B UD-Q4_K_M",
+            files: [
+                ("https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/Inkling-2-Mini-UD-Q4_K_M.gguf",
+                 "Inkling-2-Mini-UD-Q4_K_M.gguf"),
+                ("https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/resolve/8078d149286eec7193795413b9e0643da6d11fa1/mmproj-F16.gguf",
+                 "mmproj-F16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 20_000_000_000,
+            downloadSize: 17_249_892_768
+        )
+        #endif
         #endif
 
         // QHexRT/HNPU bundles are Qualcomm-Android-only and are intentionally

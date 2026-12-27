@@ -1357,7 +1357,7 @@ enum ModelCatalogBootstrap {
             memoryRequirement: 6_100_000_000,
             supportsThinking: true
         )
-        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.34.
+        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.38.
         await registerLLM(
             id: "lfm2.5-350m-q4_k_m",
             name: "LiquidAI LFM2.5 350M Q4_K_M",

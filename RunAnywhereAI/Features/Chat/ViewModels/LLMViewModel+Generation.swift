@@ -144,6 +144,13 @@ extension LLMViewModel {
         self.updateMessage(at: index, with: updatedMessage)
     }
 
+    /// The final result carries reasoning even when the user turned it off, so
+    /// their choice is applied here.
+    static func shownReasoning(_ reasoning: String?, options: LlmOptions) -> String? {
+        guard options.reasoning?.includeInOutput == true, let reasoning, !reasoning.isEmpty else { return nil }
+        return reasoning
+    }
+
     func updateMessageThinking(at index: Int, content: String) {
         guard index < self.messagesValue.count else { return }
         let currentMessage = self.messagesValue[index]
@@ -196,7 +203,7 @@ extension LLMViewModel {
             id: currentMessage.id,
             role: currentMessage.role,
             content: result.text,
-            thinkingContent: result.thinkingText,
+            thinkingContent: Self.shownReasoning(result.thinkingText, options: options),
             timestamp: currentMessage.timestamp,
             analytics: analytics,
             modelInfo: modelInfo,

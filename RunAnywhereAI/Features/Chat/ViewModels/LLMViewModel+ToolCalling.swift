@@ -44,7 +44,7 @@ extension LLMViewModel {
         await updateMessageWithToolResult(
             at: messageIndex,
             text: displayText,
-            thinkingContent: loop.thinkingContent.isEmpty ? nil : loop.thinkingContent,
+            thinkingContent: Self.shownReasoning(loop.thinkingContent, options: options),
             toolCallInfo: toolCallInfo
         )
     }

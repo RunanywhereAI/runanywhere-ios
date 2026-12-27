@@ -530,6 +530,20 @@ enum ModelCatalogBootstrap {
             // runtime overhead.
             memoryRequirement: 3_000_000_000
         )
+        #if os(macOS)
+        // Too large for a phone. Needs mlx-swift-lm 3.33 from the SDK release after 0.20.38.
+        await registerLLM(
+            id: "mlx-muse-glimmer-1.5-30b-4bit",
+            name: "MLX Meta Muse Glimmer 1.5 30B 4bit",
+            url: "https://huggingface.co/lmstudio-community/Muse-Glimmer-1.5-30B-MLX-4bit",
+            framework: .mlx,
+            modality: .multimodal,
+            // Download: 17.4 GB. Peak on a Mac with one picture: 19.03 GB.
+            memoryRequirement: 19_500_000_000,
+            // Always thinks: the thinking setting has no effect on it.
+            supportsThinking: true
+        )
+        #endif
         // Speaker diarization / semantic segmentation catalog rows are registered
         // under `#if canImport(ONNXRuntime)` below (ONNX Sortformer + SegFormer).
         // There is no MLX diarization/segmentation engine.

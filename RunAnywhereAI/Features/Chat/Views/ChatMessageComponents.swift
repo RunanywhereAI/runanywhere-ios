@@ -84,7 +84,7 @@ struct MessageBubbleView: View {
     @State private var didCopy = false
 
     private var hasThinking: Bool {
-        !(message.thinkingContent ?? "").isEmpty
+        !(message.thinkingContent ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var isUser: Bool { message.role == .user }

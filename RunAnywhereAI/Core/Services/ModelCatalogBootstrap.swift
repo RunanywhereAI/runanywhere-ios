@@ -1331,8 +1331,8 @@ enum ModelCatalogBootstrap {
             url: "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-GGUF/resolve/main/LFM2.5-1.2B-Thinking-Q4_K_M.gguf",
             framework: .llamaCpp,
             // 730_895_360 B of weights plus KV cache and runtime overhead.
-            memoryRequirement: 900_000_000,
-            supportsThinking: true
+            memoryRequirement: 900_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         await registerLLM(
             id: "qwen3.5-2b-q4_k_m",
@@ -1819,8 +1819,8 @@ enum ModelCatalogBootstrap {
             name: "LFM2.5 2.6B Q4_K_M (CPU)",
             url: "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-Q4_K_M.gguf",
             framework: .llamaCpp,
-            memoryRequirement: 1_674_575_872,
-            supportsThinking: true
+            memoryRequirement: 1_674_575_872
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         #endif
         // MLX ships each precision in its OWN SUBFOLDER, so this is a folder ref

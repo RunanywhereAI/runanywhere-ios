@@ -155,24 +155,24 @@ enum ModelCatalogBootstrap {
             name: "Bonsai-1.7B 1-bit Q1_0 (CPU)",
             url: "https://huggingface.co/prism-ml/Bonsai-1.7B-gguf/resolve/main/Bonsai-1.7B-Q1_0.gguf",
             framework: .llamaCpp,
-            memoryRequirement: 248_302_272,
-            supportsThinking: true
+            memoryRequirement: 248_302_272
+            // Wrote no reasoning when tested, and has no thinking switch.
         )
         await registerLLM(
             id: "bonsai-4b-q1_0",
             name: "Bonsai-4B 1-bit Q1_0 (CPU)",
             url: "https://huggingface.co/prism-ml/Bonsai-4B-gguf/resolve/main/Bonsai-4B-Q1_0.gguf",
             framework: .llamaCpp,
-            memoryRequirement: 572_270_624,
-            supportsThinking: true
+            memoryRequirement: 572_270_624
+            // Wrote no reasoning when tested, and has no thinking switch.
         )
         await registerLLM(
             id: "bonsai-8b-q1_0",
             name: "Bonsai-8B 1-bit Q1_0 (CPU)",
             url: "https://huggingface.co/prism-ml/Bonsai-8B-gguf/resolve/main/Bonsai-8B-Q1_0.gguf",
             framework: .llamaCpp,
-            memoryRequirement: 1_158_654_496,
-            supportsThinking: true
+            memoryRequirement: 1_158_654_496
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         await registerLLM(
             id: "bonsai-27b-q1_0",
@@ -397,24 +397,24 @@ enum ModelCatalogBootstrap {
             name: "MLX Bonsai-1.7B 1-bit",
             url: "https://huggingface.co/prism-ml/Bonsai-1.7B-mlx-1bit",
             framework: .mlx,
-            memoryRequirement: 269_060_904,
-            supportsThinking: true
+            memoryRequirement: 269_060_904
+            // Wrote no reasoning when tested, and has no thinking switch.
         )
         await registerLLM(
             id: "mlx-bonsai-4b-1bit",
             name: "MLX Bonsai-4B 1-bit",
             url: "https://huggingface.co/prism-ml/Bonsai-4B-mlx-1bit",
             framework: .mlx,
-            memoryRequirement: 628_865_840,
-            supportsThinking: true
+            memoryRequirement: 628_865_840
+            // Wrote no reasoning when tested, and has no thinking switch.
         )
         await registerLLM(
             id: "mlx-bonsai-8b-1bit",
             name: "MLX Bonsai-8B 1-bit",
             url: "https://huggingface.co/prism-ml/Bonsai-8B-mlx-1bit",
             framework: .mlx,
-            memoryRequirement: 1_280_131_424,
-            supportsThinking: true
+            memoryRequirement: 1_280_131_424
+            // Always thinks and has no switch for it, so it does not claim one.
         )
         // PrismML Bonsai-27B 1-bit MLX (~5.1 GB). Experimental — needs
         // mlx-swift-lm support for qwen3_5 / 1-bit Bonsai.

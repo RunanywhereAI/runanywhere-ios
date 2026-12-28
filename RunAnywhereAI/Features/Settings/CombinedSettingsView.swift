@@ -80,7 +80,7 @@ private func thinkingModeDescription(for viewModel: SettingsViewModel) -> String
     guard viewModel.loadedModelSupportsThinking else {
         return viewModel.thinkingModeEnabled
             ? "Reasoning is shown when the model writes any."
-            : "Reasoning is hidden. Models with a thinking switch also skip it."
+            : "Reasoning is hidden in new replies. Models with a thinking switch also skip it."
     }
     return viewModel.thinkingModeEnabled
         ? "Model will use its default thinking/reasoning mode."

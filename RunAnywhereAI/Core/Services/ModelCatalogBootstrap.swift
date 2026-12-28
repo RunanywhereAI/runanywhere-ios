@@ -1430,6 +1430,7 @@ enum ModelCatalogBootstrap {
             framework: .llamaCpp,
             // Download: 2_837_072_864 B.
             memoryRequirement: 3_400_000_000
+            // Wrote no reasoning when tested. Turning thinking off made it drop its tool-call tags.
         )
         await registerLLM(
             id: "nemotron-3.5-bolt-e2b-q4_k_m",

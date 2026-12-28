@@ -1415,6 +1415,15 @@ enum ModelCatalogBootstrap {
             supportsThinking: true
         )
         await registerLLM(
+            id: "ternary-bonsai-2-9b-q2_0",
+            name: "PrismML Bonsai 2 9B Q2_0",
+            url: "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-Q2_0.gguf",
+            framework: .llamaCpp,
+            // Download: 2_556_640_128 B.
+            memoryRequirement: 3_200_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
             id: "nemotron-3-nano-4b-q4_k_m",
             name: "NVIDIA Nemotron 3 Nano 4B Q4_K_M",
             url: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/ba223d14e45525f7fae81db77ea8cabeb2fc6c25/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
@@ -1565,6 +1574,52 @@ enum ModelCatalogBootstrap {
             // Download: 15_686_273_440 B.
             memoryRequirement: 17_000_000_000
             // Always thinks and has no switch for it, so it does not claim one.
+        )
+        await registerLLM(
+            id: "ternary-bonsai-2-27b-q2_0",
+            name: "PrismML Bonsai 2 27B Q2_0",
+            url: "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/839bd57023c1558945afea70a74fa83c054f35f9/Ternary-Bonsai-2-27B-Q2_0.gguf",
+            framework: .llamaCpp,
+            // Download: 7_626_008_928 B.
+            memoryRequirement: 8_600_000_000,
+            supportsThinking: true
+        )
+        await registerLLM(
+            id: "ornith-1.5-9b-q4_k_m",
+            name: "Ornith 1.5 9B Q4_K_M",
+            url: "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF/resolve/abdd624b12ebf020b767fff532ff44fe552b28c3/Ornith-1.5-9B-Q4_K_M.gguf",
+            framework: .llamaCpp,
+            // Download: 5_780_090_816 B.
+            memoryRequirement: 6_200_000_000,
+            supportsThinking: true
+        )
+        await registerMultiFile(
+            id: "ternary-bonsai-2-9b-vl-q2_0",
+            name: "PrismML Bonsai 2 9B with images Q2_0",
+            files: [
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-Q2_0.gguf",
+                 "Ternary-Bonsai-2-9B-Q2_0.gguf"),
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-mmproj-BF16.gguf",
+                 "Ternary-Bonsai-2-9B-mmproj-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 4_200_000_000,
+            downloadSize: 3_478_344_992
+        )
+        await registerMultiFile(
+            id: "ternary-bonsai-2-27b-vl-q2_0",
+            name: "PrismML Bonsai 2 27B with images Q2_0",
+            files: [
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/839bd57023c1558945afea70a74fa83c054f35f9/Ternary-Bonsai-2-27B-Q2_0.gguf",
+                 "Ternary-Bonsai-2-27B-Q2_0.gguf"),
+                ("https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/resolve/839bd57023c1558945afea70a74fa83c054f35f9/Ternary-Bonsai-2-27B-mmproj-BF16.gguf",
+                 "Ternary-Bonsai-2-27B-mmproj-BF16.gguf")
+            ],
+            framework: .llamaCpp,
+            modality: .multimodal,
+            memoryRequirement: 9_500_000_000,
+            downloadSize: 8_557_154_784
         )
         await registerMultiFile(
             id: "qwen3-vl-8b-instruct-q4_k_m",

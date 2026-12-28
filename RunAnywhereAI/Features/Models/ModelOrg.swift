@@ -26,6 +26,7 @@ enum ModelOrg: String, CaseIterable, Identifiable, Comparable {
     case openAI
     case zhipu
     case thinkingMachines
+    case ornith
     case huggingFace
     case apple
     case openSource
@@ -48,6 +49,7 @@ enum ModelOrg: String, CaseIterable, Identifiable, Comparable {
         case .openAI: return "OpenAI"
         case .zhipu: return "Zhipu AI"
         case .thinkingMachines: return "Thinking Machines"
+        case .ornith: return "Ornith"
         case .huggingFace: return "Hugging Face"
         case .apple: return "Apple"
         case .openSource: return "Open source"
@@ -70,6 +72,7 @@ enum ModelOrg: String, CaseIterable, Identifiable, Comparable {
         case .openAI: return "waveform"
         case .zhipu: return "g.circle"
         case .thinkingMachines: return "lightbulb.fill"
+        case .ornith: return "bird.fill"
         case .huggingFace: return "face.smiling.fill"
         case .apple: return "apple.logo"
         case .openSource: return "shippingbox.fill"
@@ -131,6 +134,7 @@ enum ModelOrgCatalog {
         OrgRule(org: .openAI, patterns: ["whisper"]),
         OrgRule(org: .zhipu, patterns: ["glm"]),
         OrgRule(org: .thinkingMachines, patterns: ["inkling"]),
+        OrgRule(org: .ornith, patterns: ["ornith"]),
         OrgRule(org: .openSource, patterns: [
             "internvl", "lama_dilated", "moonshine", "melo", "kokoro",
             "kitten", "piper", "silero", "minilm", "soprano", "pocket-tts",

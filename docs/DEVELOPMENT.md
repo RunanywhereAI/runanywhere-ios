@@ -19,7 +19,7 @@ swift package resolve
 ```swift
 .package(
     url: "https://github.com/RunanywhereAI/runanywhere-swift.git",
-    from: "0.20.24"
+    from: "0.21.0"
 )
 ```
 

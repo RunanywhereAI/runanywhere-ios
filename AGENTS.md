@@ -180,7 +180,7 @@ elevation treatments, and phone/tablet/desktop scaling respectively.
 
 | File | Purpose |
 |---|---|
-| `Package.swift` | One dependency: `github.com/RunanywhereAI/runanywhere-swift` at `from: "0.20.24"`, giving RunAnywhere, RunAnywhereONNX, RunAnywhereLlamaCPP, RunAnywhereMLX, RunAnywhereNeuRT. The Xcode project mirrors it with `upToNextMajorVersion` from the same minimum, and declares all five products on the app target. Its `RunAnywhereAITests` testTarget must point at `RunAnywhereAIUnitTests/`, not the XCUITest bundle. |
+| `Package.swift` | One dependency: `github.com/RunanywhereAI/runanywhere-swift` at `from: "0.21.0"`, giving RunAnywhere, RunAnywhereONNX, RunAnywhereLlamaCPP, RunAnywhereMLX, RunAnywhereNeuRT. The Xcode project mirrors it with `upToNextMajorVersion` from the same minimum, and declares all five products on the app target. Its `RunAnywhereAITests` testTarget must point at `RunAnywhereAIUnitTests/`, not the XCUITest bundle. |
 | `Package.resolved` | Committed record of the resolved version and commit. CI fails if `swift package resolve` leaves it dirty, so commit it whenever the dependency moves. |
 | `Info.plist` | URL scheme `runanywhere`, `audio` background mode, Live Activities, and the local-network and Bonjour (`_runanywhere-connect._tcp`) declarations that Connect needs |
 | `RunAnywhereAI.entitlements` | App Sandbox, `device.camera`, `device.audio-input`, `network.client` and `network.server`, user-selected files (read-only and read-write), the `group.com.runanywhere.runanywhereai` app group, HealthKit, and `kernel.increased-memory-limit` |

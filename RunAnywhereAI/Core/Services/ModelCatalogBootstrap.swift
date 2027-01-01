@@ -531,7 +531,7 @@ enum ModelCatalogBootstrap {
             memoryRequirement: 3_000_000_000
         )
         #if os(macOS)
-        // Too large for a phone. Needs mlx-swift-lm 3.33 from the SDK release after 0.20.38.
+        // Too large for a phone. Needs mlx-swift-lm 3.33, so SDK 0.21.0 or newer.
         await registerLLM(
             id: "mlx-muse-glimmer-1.5-30b-4bit",
             name: "MLX Meta Muse Glimmer 1.5 30B 4bit",
@@ -1370,7 +1370,7 @@ enum ModelCatalogBootstrap {
             memoryRequirement: 6_100_000_000,
             supportsThinking: true
         )
-        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.38.
+        // Added December 2026. These files need the llama.cpp engine of SDK 0.21.0 or newer.
         await registerLLM(
             id: "lfm2.5-350m-q4_k_m",
             name: "LiquidAI LFM2.5 350M Q4_K_M",

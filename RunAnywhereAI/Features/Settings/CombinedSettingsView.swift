@@ -78,7 +78,9 @@ struct CombinedSettingsView: View {
 @MainActor
 private func thinkingModeDescription(for viewModel: SettingsViewModel) -> String {
     guard viewModel.loadedModelSupportsThinking else {
-        return "Not available for the currently loaded model."
+        return viewModel.thinkingModeEnabled
+            ? "Reasoning is shown when the model writes any."
+            : "Reasoning is hidden in new replies. Models with a thinking switch also skip it."
     }
     return viewModel.thinkingModeEnabled
         ? "Model will use its default thinking/reasoning mode."
@@ -110,7 +112,6 @@ private struct IOSSettingsContent: View {
                 Toggle(isOn: $viewModel.thinkingModeEnabled) {
                     Label("Thinking Mode", systemImage: "brain")
                 }
-                .disabled(!viewModel.loadedModelSupportsThinking)
                 .onChange(of: viewModel.thinkingModeEnabled) { _, _ in
                     Haptics.light()
                 }
@@ -398,7 +399,6 @@ private struct GeneralPane: View {
                 }
 
                 Toggle("Thinking Mode", isOn: $viewModel.thinkingModeEnabled)
-                    .disabled(!viewModel.loadedModelSupportsThinking)
             } header: {
                 Text("Responses")
             } footer: {

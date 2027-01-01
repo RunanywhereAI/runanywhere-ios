@@ -117,7 +117,7 @@ troubleshooting.
 
 One dependency supplies everything. The app links five products from
 [`runanywhere-swift`](https://github.com/RunanywhereAI/runanywhere-swift), the Swift-only
-SwiftPM distribution generated from the SDK monorepo, currently pinned at `0.20.24`.
+SwiftPM distribution generated from the SDK monorepo, currently pinned at `0.21.0`.
 
 ```text
               RunAnywhereAI

@@ -72,8 +72,9 @@ struct MessageBubbleView: View {
     var isStreamingTail: Bool = false
     /// True for the newest turn, which shows its actions without a hover.
     var isLatestTurn: Bool = false
-    /// True when the currently loaded model can emit reasoning; gates the
-    /// "Thinking…" disclosure so non-thinking models never show it.
+    /// True when the loaded model has a thinking switch; gates the empty
+    /// "Thinking…" disclosure so models that never think do not show it.
+    /// Reasoning that a message already has is always shown.
     var loadedModelSupportsThinking: Bool = false
     var actions: MessageActions = .none
 
@@ -83,7 +84,7 @@ struct MessageBubbleView: View {
     @State private var didCopy = false
 
     private var hasThinking: Bool {
-        !(message.thinkingContent ?? "").isEmpty
+        !(message.thinkingContent ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var isUser: Bool { message.role == .user }
@@ -97,7 +98,7 @@ struct MessageBubbleView: View {
             if isUser { Spacer(minLength: Space.xxl) }
 
             VStack(alignment: isUser ? .trailing : .leading, spacing: Space.sm) {
-                if !isUser && loadedModelSupportsThinking && (isStreamingTail || hasThinking) {
+                if !isUser && (hasThinking || (loadedModelSupportsThinking && isStreamingTail)) {
                     ReasoningDisclosureView(
                         reasoning: message.thinkingContent ?? "",
                         isStreaming: isStreamingTail
